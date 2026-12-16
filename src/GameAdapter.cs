@@ -130,26 +130,38 @@ namespace DarkFogAscendant
                 if (center.sqrMagnitude < 0.01f) center = Vector3.up * p.realRadius;
                 center = center.normalized;
                 var rng = new System.Random(seed * 397 + slot * 911);
-                Quaternion q = Quaternion.AngleAxis((slot * 47f + rng.Next(0, 30)) % 360f, center);
-                Vector3 dir = q * center;
-                if (ringRadius > 0.1f)
-                {
-                    Vector3 tangent = Vector3.Cross(center, Mathf.Abs(center.y) < 0.9f ? Vector3.up : Vector3.right).normalized;
-                    tangent = Quaternion.AngleAxis(slot * 61f, center) * tangent;
-                    dir = (center + tangent * ringRadius / Mathf.Max(50f, p.realRadius)).normalized;
-                }
-                float altitude = p.realRadius + 0.35f;
-                if (p.aux != null)
-                {
-                    var snapped = p.aux.Snap(dir * p.realRadius, true);
-                    if (snapped.sqrMagnitude > 1f) return snapped.normalized * (snapped.magnitude + 0.15f);
-                }
-                return dir * altitude;
+                Vector3 dir = center;
+                float spread = ringRadius > 0.1f ? ringRadius : 4f + Mathf.Abs(slot % 16) * 2.5f;
+                Vector3 tangent = Vector3.Cross(center, Mathf.Abs(center.y) < 0.9f ? Vector3.up : Vector3.right).normalized;
+                tangent = Quaternion.AngleAxis(slot * 61f + rng.Next(0, 20), center) * tangent;
+                dir = (center + tangent * spread / Mathf.Max(50f, p.realRadius)).normalized;
+                return SnapDirection(p, dir);
             }
             catch
             {
                 return (Quaternion.Euler(17, slot * 73, 0) * Vector3.up) * (p.realRadius + 0.4f);
             }
+        }
+
+        private static Vector3 SnapDirection(PlanetData p, Vector3 dir)
+        {
+            try
+            {
+                if (p.aux != null)
+                {
+                    var snapped = p.aux.Snap(dir.normalized * p.realRadius, true);
+                    if (snapped.sqrMagnitude > 1f) return snapped.normalized * (snapped.magnitude + 0.15f);
+                }
+            }
+            catch { }
+            return dir.normalized * (p.realRadius + 0.35f);
+        }
+
+        public static Vector3 SnapSurface(PlanetData p, Vector3 pos)
+        {
+            if (p == null) return pos;
+            if (pos.sqrMagnitude < 100f) return SurfacePosition(p, p.id, 1, 4f);
+            return SnapDirection(p, pos.normalized);
         }
 
         public static bool AreaClear(PlanetFactory factory, Vector3 pos, float radius = 13f)
@@ -207,8 +219,8 @@ namespace DarkFogAscendant
             {
                 var proto = LDB.items.Select(protoId);
                 if (proto == null || proto.prefabDesc == null) return false;
-                pos = SurfacePosition(planet, planet.id, Mathf.RoundToInt(pos.x * 10 + pos.z), 0);
-                if (!AreaClear(factory, pos, 8f)) return false;
+                pos = SnapSurface(planet, pos);
+                if (!AreaClear(factory, pos, 7f)) return false;
                 var rot = Maths.SphericalRotation(pos, UnityEngine.Random.Range(0f, 360f));
                 var pre = new PrebuildData
                 {

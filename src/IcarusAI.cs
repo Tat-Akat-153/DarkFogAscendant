@@ -159,7 +159,13 @@ namespace DarkFogAscendant
                     for (int i = 0; i < bars.Length && recipe == 0; i++) recipe = GameAdapter.FindRecipe(bars[i], ERecipeType.Smelt);
                     result = 1101;
                 }
-                if (!GameAdapter.TryBuild(planet, proto, pos, recipe)) return false;
+                bool built = false;
+                for (int attempt = 0; attempt < 4 && !built; attempt++)
+                {
+                    Vector3 candidate = attempt == 0 ? pos : GameAdapter.SurfacePosition(planet, c.seed, c.buildAttempts * 5 + attempt, 6f + attempt * 5f);
+                    built = GameAdapter.TryBuild(planet, proto, candidate, recipe);
+                }
+                if (!built) return false;
                 int entityId = GameAdapter.LastBuiltEntityId;
                 c.nativeEntities++;
                 if (entityId > 0)
