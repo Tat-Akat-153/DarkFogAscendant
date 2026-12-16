@@ -1,0 +1,9 @@
+{
+  "name": "DarkFogAscendant",
+  "version_number": "1.0.0",
+  "website_url": "https://github.com/Tat-Akat-153/DarkFogAscendant",
+  "description": "Play as the Dark Fog hive mind: one hive, three bases, adaptive Icarus AI, hive tech, fire seeds and a Dyson sphere. 扮演黑雾本身：虫群科技、伊卡洛斯自动工厂、火种与巢都戴森球。",
+  "dependencies": [
+    "BepInEx-BepInExPack_DSP-5.4.1701"
+  ]
+}

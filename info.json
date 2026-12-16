@@ -1,0 +1,82 @@
+{
+  "guid": "tat.akat.darkfogascendant",
+  "name": "DarkFogAscendant",
+  "displayName": "Dark Fog Ascendant | 黑雾霸主：巢意识",
+  "title": "Dark Fog Ascendant / 黑雾霸主",
+  "version": "1.0.0",
+  "author": "Tat-Akat-153",
+  "authors": [
+    "Tat-Akat-153"
+  ],
+  "description": "Play as the Dark Fog hive consciousness: one opening hive, three home-system ground bases, 5-10 adaptive Icarus colonies, hive technology, unit spawning, base repair and expansion, relays, fire seeds, faction warfare, and a hive-built Dyson sphere whose energy Icarus receivers can steal. Includes procedural animated icons, surface visuals, a five-page strategy UI and validated persistent state. 扮演黑雾本身：唯一开局巢穴、母星系三地面基地、5~10 个会自动规划资源/糖产线/军工/防线的伊卡洛斯殖民地；拥有虫群孵化、修复升级、中继、火种、三段科技树、舰队远征与以巢穴为基站的戴森球。包含代码生成的动态图标、3D 巢体、五页战略面板及带校验的持久化存档。",
+  "description_zh": "扮演黑雾本身：开局全星系仅一个巢穴，母星系三个地面基地；5~10 个伊卡洛斯星球会依据矿脉、电力、威胁与配方需求自动修建糖产线、军工厂和防线。重构黑雾科技为虫群、扩张、戴森三阶段，可孵化单位、修复/升级基地、建造中继与火种、远征殖民地，并在后期以巢穴为基站建造真实戴森球；伊卡洛斯会部署接收器窃取能源。全部图标、动画和模型由代码生成，按 F8 打开战略面板。",
+  "description_en": "Become the Dark Fog hive mind. Start with one hive and three ground bases, oppose 5-10 adaptive Icarus colonies with automatically planned supply, matrix, military and defense industries, research three hive eras, spawn units, repair and expand bases, launch relays and fire seeds, and construct a real Dyson sphere while Icarus builds energy-stealing receivers.",
+  "game": "Dyson Sphere Program",
+  "gameId": "DysonSphereProgram",
+  "gameVersion": "0.10.35.29659",
+  "targetVersion": "0.10.35.29659",
+  "minimumGameVersion": "0.10.34.0",
+  "gameVersionRange": ">=0.10.34.0 <0.11.0.0",
+  "loader": "BepInEx",
+  "loaderVersion": "5.4.17",
+  "framework": "net472",
+  "dependencies": [],
+  "optionalDependencies": [
+    "starfi5h.plugin.DarkFogTweaks",
+    "Nebula"
+  ],
+  "incompatibilities": [],
+  "tags": [
+    "Gameplay",
+    "Dark Fog",
+    "Faction",
+    "AI",
+    "Automation",
+    "Combat",
+    "Dyson Sphere",
+    "Tech Tree",
+    "Base Building",
+    "中文",
+    "English"
+  ],
+  "categories": [
+    "Gameplay",
+    "Mods"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/Tat-Akat-153/DarkFogAscendant",
+  "repository": "https://github.com/Tat-Akat-153/DarkFogAscendant",
+  "issues": "https://github.com/Tat-Akat-153/DarkFogAscendant/issues",
+  "icon": "icon.png",
+  "readme": "README.md",
+  "changelog": "CHANGELOG.md",
+  "entry": "BepInEx/plugins/DarkFogAscendant/DarkFogAscendant.dll",
+  "assembly": "DarkFogAscendant.dll",
+  "namespace": "DarkFogAscendant",
+  "settings": "BepInEx/config/tat.akat.darkfogascendant.cfg",
+  "saveData": "BepInEx/config/DarkFogAscendant/saves/",
+  "hotkeys": {
+    "togglePanel": "F8"
+  },
+  "features": [
+    "One opening Dark Fog hive and three home-system ground bases",
+    "5-10 deterministic adaptive Icarus AI colonies",
+    "Resource-aware matrix, military, power and defense planning",
+    "Three-era hive technology tree with 14 researches",
+    "Unit spawning, repairs, base upgrades and reconstruction",
+    "Relays, fire seeds, fleets and colony retaliation",
+    "Progressive native Dyson nodes, frames and shells",
+    "Icarus receiver energy theft and hive energy leech",
+    "Animated procedural UI, icons and surface visuals",
+    "SHA-256 validated persistent strategy state"
+  ],
+  "multiplayer": "Single-player focused; optional soft compatibility metadata for Nebula. Multiplayer synchronization of the strategy state is not included in 1.0.0.",
+  "saveCompatibility": "Uses a separate validated sidecar file; never modifies the vanilla save binary. Works with new games and existing saves after one-time hive takeover. Remove the sidecar to reset the faction state.",
+  "language": [
+    "zh-CN",
+    "en"
+  ],
+  "createdAt": "2026-12-15",
+  "updatedAt": "2026-12-16",
+  "releaseDate": "2026-12-16"
+}

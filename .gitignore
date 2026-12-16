@@ -1,0 +1,14 @@
+bin/
+obj/
+.vs/
+.vscode/
+.idea/
+artifacts/
+package/
+*.user
+*.suo
+*.pdb
+*.dll
+*.zip
+*.tmp
+tools/.local/

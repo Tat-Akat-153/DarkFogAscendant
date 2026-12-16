@@ -1,0 +1,34 @@
+name: Build and package
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Restore
+        run: dotnet restore
+      - name: Build Release
+        run: dotnet build -c Release --no-restore
+      - name: Validate metadata and package
+        run: python3 tools/package.py
+      - name: Upload installable package
+        uses: actions/upload-artifact@v4
+        with:
+          name: DarkFogAscendant-v1.0.0
+          path: |
+            artifacts/DarkFogAscendant-v1.0.0.zip
+            artifacts/DarkFogAscendant-v1.0.0.zip.sha256
+          if-no-files-found: error
