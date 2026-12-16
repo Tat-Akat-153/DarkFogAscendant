@@ -27,6 +27,8 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Remove="artifacts/**/*.cs" />
+    <Compile Remove="tools/**/*.cs" />
+    <None Remove="tools/**/*.cs" />
     <EmbeddedResource Include="resources/**/*" Condition="Exists('resources')" />
   </ItemGroup>
   <Target Name="CopyPluginToPackage" AfterTargets="Build">

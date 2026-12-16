@@ -22,6 +22,8 @@ jobs:
         run: dotnet restore
       - name: Build Release
         run: dotnet build -c Release --no-restore
+      - name: Run model tests
+        run: dotnet run --project tools/model-tests/ModelTests.csproj -c Release
       - name: Validate metadata and package
         run: python3 tools/package.py
       - name: Upload installable package

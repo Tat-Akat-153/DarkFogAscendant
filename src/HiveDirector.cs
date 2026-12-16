@@ -21,6 +21,7 @@ namespace DarkFogAscendant
             _initializedThisSession = false;
             _simTimer = _aiTimer = _saveTimer = _logTimer = 0;
             _lastDataStar = -1;
+            DysonDirector.ResetSession();
         }
 
         public static void Update(float dt)

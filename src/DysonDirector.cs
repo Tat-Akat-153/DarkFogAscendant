@@ -13,6 +13,13 @@ namespace DarkFogAscendant
         private static int _stageCursor;
         private static DysonSphereLayer _layer;
 
+        public static void ResetSession()
+        {
+            _layer = null;
+            _timer = 0;
+            _stageCursor = 0;
+        }
+
         public static bool Start(HiveState state)
         {
             if (!state.Has("dyson_program")) { UI.Toast("需要研究：戴森巢脑"); return false; }
